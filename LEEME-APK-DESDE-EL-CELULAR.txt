@@ -1,0 +1,37 @@
+POWER GYM — CÓMO OBTENER TU APK (SIN USAR TU PC)
+
+Este proyecto ya incluye el generador automático de APK. La compilación se hace en los servidores de GitHub Actions. No se incluyen datos reales de socios.
+
+LO QUE NECESITÁS
+- Una cuenta gratuita de GitHub.
+- El archivo ZIP descomprimido en el teléfono.
+- Conexión a Internet durante la subida y la compilación.
+
+PASOS (desde Chrome en Android)
+1. Entrá en https://github.com y creá una cuenta o iniciá sesión.
+2. Tocá el botón + y elegí "New repository".
+3. Nombre: power-gym-control
+4. Elegí "Private" (recomendado) y creá el repositorio.
+5. En el repositorio, elegí "Add file" > "Upload files".
+6. Subí TODO el contenido de esta carpeta, manteniendo las carpetas. Es importante que `.github/workflows/build-apk.yml` quede exactamente en esa ruta y que `www/index.html` quede en `www/`.
+   - Si el selector de archivos de Android no permite seleccionar carpetas completas, será más sencillo hacerlo desde una computadora. No subas solamente el ZIP: GitHub necesita ver los archivos y carpetas descomprimidos.
+7. Confirmá con "Commit changes".
+8. Abrí la pestaña "Actions" del repositorio. Si aparece una confirmación inicial para habilitar Actions, aceptala.
+9. Entrá en "Crear APK de Power Gym" y tocá "Run workflow" > "Run workflow".
+10. Esperá a que termine con tilde verde. Abrí esa ejecución y bajá el artefacto llamado "Power-Gym-APK".
+11. GitHub descarga un ZIP. Abrilo y extraé `app-debug.apk`. Ese es el instalador para tu Android.
+
+IMPORTANTE SOBRE SEGURIDAD Y DATOS
+- Este flujo genera un APK de depuración firmado automáticamente para instalarlo manualmente. No es una publicación en Play Store.
+- No hace falta configurar contraseñas ni secretos de firma.
+- Revisá que el repositorio sea privado. No cargues datos de socios ni copias de seguridad al repositorio.
+- El APK no contiene datos de socios; los socios se agregan después desde la app y quedan en el almacenamiento local del teléfono.
+- Desinstalar la app o borrar sus datos puede eliminar la información local. Usá Exportar copia regularmente y guardá el archivo JSON en un lugar seguro.
+- El artefacto descargable de GitHub se conserva 14 días; descargalo antes de que venza.
+
+SI NO PODÉS SUBIR CARPETAS DESDE EL CELULAR
+No te preocupes: no significa que hiciste algo mal. La web móvil de GitHub a veces dificulta subir estructuras de carpetas. En ese caso, esperá a tener una computadora o pedime que te guíe con una alternativa paso a paso. No descargues APKs de sitios de terceros.
+
+DOCUMENTACIÓN
+Capacitor Android: https://capacitorjs.com/docs/android
+GitHub Actions: https://docs.github.com/actions

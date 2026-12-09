@@ -1,0 +1,41 @@
+# Power Gym Control — proyecto Android
+
+Este paquete contiene la aplicación web funcional dentro de `www/` y la configuración inicial para convertirla en APK con Capacitor.
+
+## Requisitos en una computadora Windows
+- Node.js compatible con Capacitor 8 (Node 22 o superior recomendado).
+- Android Studio y Android SDK.
+- Conexión a Internet durante la instalación y compilación.
+
+## Generar el proyecto Android
+Abrí PowerShell en esta carpeta y ejecutá, en orden:
+
+```powershell
+npm install
+npx cap add android
+npx cap sync android
+npx cap open android
+```
+
+Android Studio abrirá el proyecto. Esperá a que termine la sincronización de Gradle. Luego:
+1. Menú **Build**.
+2. **Build Bundle(s) / APK(s)**.
+3. **Build APK(s)**.
+4. Al terminar, Android Studio mostrará la ubicación del APK; normalmente queda dentro de `android/app/build/outputs/apk/debug/`.
+
+Para actualizar la app después de cambiar `www/index.html`:
+```powershell
+npx cap sync android
+```
+Y volvé a compilar el APK desde Android Studio.
+
+## Datos y copias de seguridad
+La app guarda los socios localmente en el almacenamiento privado del WebView del teléfono. No hay cuenta ni sincronización en la nube. Desde la app, usá **Exportar copia** con frecuencia y guardá el archivo JSON fuera del teléfono.
+
+**Importante:** desinstalar la app o borrar sus datos puede eliminar la base local. Exportá una copia antes de reinstalar o cambiar de teléfono.
+
+## Identificador
+`com.powergym.control`
+
+## Documentación oficial
+https://capacitorjs.com/docs/android
