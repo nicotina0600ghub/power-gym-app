@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Power Gym | Socios</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#17171b;--panel2:#202025;--line:#303037;--text:#f5f5f5;--muted:#a3a3ad;--red:#e32636;--green:#31c477;--yellow:#f2bd4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(135deg,#19191d,#09090a);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:2px;font-size:20px}.brand span{color:var(--red)}.sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:18px 14px 100px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 12px;min-width:0}
+.stat small{color:var(--muted);font-size:11px;display:block}.stat strong{font-size:25px;display:block;margin-top:4px}
+.stat.red strong{color:var(--red)}.stat.yellow strong{color:var(--yellow)}
+.search{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 13px;margin-bottom:12px}
+.search input{background:none;border:0;outline:0;color:var(--text);padding:14px 9px;width:100%;font-size:15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,.filebtn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.primary{background:var(--red);color:white}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.member{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:9px}
+.membertop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-weight:750;font-size:16px}.phone,.date{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{font-size:10px;font-weight:800;border-radius:30px;padding:5px 8px;white-space:nowrap}
+.ok{background:#123b2a;color:#65e3a0}.soon{background:#493814;color:#ffd36a}.late{background:#481c22;color:#ff858e}
+.memberfoot{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.memberfoot button{padding:8px 10px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:35px 10px;background:var(--panel);border:1px dashed var(--line);border-radius:14px}
+dialog{width:min(94vw,480px);border:1px solid var(--line);border-radius:18px;background:#17171b;color:var(--text);padding:0;max-height:90vh}
+dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.modalhead{padding:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modalbody{padding:17px;overflow:auto}.field{margin-bottom:13px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.field input,.field textarea{width:100%;background:#0d0d10;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;outline:none}
+.field input:focus{border-color:var(--red)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modalactions{display:flex;gap:8px;padding:0 17px 17px}.modalactions button{flex:1}
+.close{background:none;color:var(--muted);font-size:22px;padding:0 6px}
+.history{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
+footer{text-align:center;color:#777;font-size:11px;padding:20px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f5f5f5;color:#111;padding:11px 16px;border-radius:30px;font-size:13px;font-weight:700;display:none;z-index:10;max-width:90vw}
+input[type=file]{display:none}
+@media(max-width:380px){.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">POWER <span>GYM</span></div><div class="sub">CONTROL DE SOCIOS</div></div><div style="font-size:11px;color:var(--muted)">ADMINISTRACIÓN</div></div></header>
+<main>
+<section class="stats">
+ <div class="stat"><small>Socios</small><strong id="total">0</strong></div>
+ <div class="stat red"><small>Vencidos</small><strong id="expired">0</strong></div>
+ <div class="stat yellow"><small>Por vencer</small><strong id="soon">0</strong></div>
+</section>
+<div class="search"><span>⌕</span><input id="search" placeholder="Buscar por nombre o apellido..." autocomplete="off"></div>
+<div class="actions">
+ <button class="primary" id="addBtn">＋ Agregar socio</button>
+ <button class="secondary" id="exportBtn">Exportar copia</button>
+ <label class="filebtn secondary" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json">
+</div>
+<div id="list"></div>
+<footer>Los datos se guardan en este dispositivo y navegador.<br>Exportá una copia periódicamente para evitar perderlos.</footer>
+</main>
+<dialog id="memberDialog">
+ <div class="modalhead"><strong id="dialogTitle">Nuevo socio</strong><button class="close" id="closeDialog">×</button></div>
+ <form id="memberForm">
+ <div class="modalbody">
+  <input type="hidden" id="memberId">
+  <div class="field"><label>Nombre y apellido *</label><input id="fullName" required maxlength="80" placeholder="Ej. Juan Pérez"></div>
+  <div class="formgrid">
+   <div class="field"><label>Teléfono</label><input id="phone" inputmode="tel" maxlength="30" placeholder="Ej. 388..."></div>
+   <div class="field"><label>Fecha de inscripción</label><input id="joined" type="date"></div>
+  </div>
+  <div class="formgrid">
+   <div class="field"><label>Último pago</label><input id="paid" type="date"></div>
+   <div class="field"><label>Vencimiento *</label><input id="due" type="date" required></div>
+  </div>
+  <div class="field"><label>Notas (opcional)</label><textarea id="notes" rows="2" maxlength="250" placeholder="Observaciones..."></textarea></div>
+ </div>
+ <div class="modalactions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Guardar socio</button></div>
+ </form>
+</dialog>
+<dialog id="detailDialog">
+ <div class="modalhead"><strong id="detailTitle">Socio</strong><button class="close" id="closeDetail">×</button></div>
+ <div class="modalbody" id="detailBody"></div>
+ <div class="modalactions"><button class="secondary" id="detailCloseBtn">Cerrar</button></div>
+</dialog>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='powergym_members_v1';
+let members=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(members));render()}
+function today(){let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function fmt(s){if(!s)return '—';let [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
+function status(due){let t=today();if(due<t)return ['VENCIDO','late'];let days=Math.ceil((new Date(due+'T00:00:00')-new Date(t+'T00:00:00'))/86400000);if(days<=5)return ['POR VENCER','soon'];return ['AL DÍA','ok']}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('total').textContent=members.length;
+ $('expired').textContent=members.filter(m=>status(m.due)[0]==='VENCIDO').length;
+ $('soon').textContent=members.filter(m=>status(m.due)[0]==='POR VENCER').length;
+ let q=$('search').value.trim().toLocaleLowerCase('es');
+ let filtered=members.filter(m=>m.name.toLocaleLowerCase('es').includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ if(!filtered.length){$('list').innerHTML=`<div class="empty">${members.length?'No se encontraron socios.':'Todavía no hay socios registrados.<br>Presioná “Agregar socio” para comenzar.'}</div>`;return}
+ $('list').innerHTML=filtered.map(m=>{let [label,cls]=status(m.due);return `<article class="member"><div class="membertop"><div><div class="name">${esc(m.name)}</div><div class="phone">${esc(m.phone||'Sin teléfono')}</div><div class="date">Vence: <b>${fmt(m.due)}</b></div></div><span class="pill ${cls}">${label}</span></div><div class="memberfoot"><button class="secondary" data-action="detail" data-id="${m.id}">Ver ficha</button><button class="secondary" data-action="edit" data-id="${m.id}">Editar</button><button class="primary" data-action="renew" data-id="${m.id}">Renovar</button></div></article>`}).join('');
+}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function openForm(m=null){
+ $('memberForm').reset();$('memberId').value=m?.id||'';$('dialogTitle').textContent=m?'Editar socio':'Nuevo socio';
+ $('fullName').value=m?.name||'';$('phone').value=m?.phone||'';$('joined').value=m?.joined||today();$('paid').value=m?.paid||'';$('due').value=m?.due||'';$('notes').value=m?.notes||'';
+ $('memberDialog').showModal();
+}
+function closeForm(){$('memberDialog').close()}
+$('addBtn').onclick=()=>openForm();$('closeDialog').onclick=closeForm;$('cancelBtn').onclick=closeForm;$('search').oninput=render;
+$('memberForm').onsubmit=e=>{e.preventDefault();let id=$('memberId').value||crypto.randomUUID();let old=members.find(m=>m.id===id);let m={id,name:$('fullName').value.trim(),phone:$('phone').value.trim(),joined:$('joined').value,paid:$('paid').value,due:$('due').value,notes:$('notes').value.trim(),history:old?.history||[]};if(old)members=members.map(x=>x.id===id?m:x);else members.push(m);save();closeForm();toast('Socio guardado correctamente')};
+$('list').onclick=e=>{let b=e.target.closest('button[data-action]');if(!b)return;let m=members.find(x=>x.id===b.dataset.id);if(!m)return;
+ if(b.dataset.action==='edit')openForm(m);
+ if(b.dataset.action==='renew'){let newDue=prompt('Ingresá la nueva fecha de vencimiento (AAAA-MM-DD):',m.due);if(!newDue)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(newDue)||isNaN(new Date(newDue+'T00:00:00').getTime())){toast('Fecha no válida');return}m.history.push({paid:today(),due:newDue});m.paid=today();m.due=newDue;save();toast('Renovación registrada')}
+ if(b.dataset.action==='detail')showDetail(m);
+};
+function showDetail(m){let [label,cls]=status(m.due);$('detailTitle').textContent=m.name;$('detailBody').innerHTML=`<div class="pill ${cls}">${label}</div><p><b>Teléfono:</b> ${esc(m.phone||'—')}</p><p><b>Inscripción:</b> ${fmt(m.joined)}</p><p><b>Último pago:</b> ${fmt(m.paid)}</p><p><b>Vencimiento:</b> ${fmt(m.due)}</p><p><b>Notas:</b> ${esc(m.notes||'—')}</p><div class="history"><b>Historial de renovaciones</b><br>${m.history?.length?m.history.slice().reverse().map(h=>`${fmt(h.paid)} → vencimiento ${fmt(h.due)}`).join('<br>'):'Todavía no hay renovaciones registradas.'}</div><button class="secondary" style="margin-top:15px;color:#ff858e" id="deleteBtn">Eliminar socio</button>`;$('detailDialog').showModal();$('deleteBtn').onclick=()=>{if(confirm('¿Eliminar definitivamente a '+m.name+'?')){members=members.filter(x=>x.id!==m.id);save();$('detailDialog').close();toast('Socio eliminado')}}}
+$('closeDetail').onclick=()=>$('detailDialog').close();$('detailCloseBtn').onclick=()=>$('detailDialog').close();
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Power Gym',version:1,exportedAt:new Date().toISOString(),members},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='power-gym-respaldo-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Copia de seguridad exportada')};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let arr=Array.isArray(data)?data:data.members;if(!Array.isArray(arr))throw Error();if(confirm(`Se importarán ${arr.length} socios. Esto reemplazará la lista actual. ¿Continuar?`)){members=arr;save();toast('Copia importada correctamente')}}catch(err){alert('No se pudo leer el archivo de respaldo.')}e.target.value=''};
+render();
+</script>
+</body></html>
