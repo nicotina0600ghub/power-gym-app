@@ -502,7 +502,7 @@ $('snaps').onclick=e=>{const b=e.target.closest('[data-snap]');if(b)restore(snap
 $('banner').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='dl')exportFile(false);else if(b.dataset.b==='inst')doInstall();else if(b.dataset.b==='instNo'){cfg.noInstall=true;saveCfg();renderBanner()}else restore(recov)};
 function validDate(v){
  if(!v)return true;
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(v)))return false;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v)))return false;
  const d=new Date(v+'T00:00:00');return !Number.isNaN(d.getTime())&&iso(d)===v;
 }
 function validateImport(data){
