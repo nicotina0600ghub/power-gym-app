@@ -3,68 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Power Gym"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Power Gym | Socios</title>
+<script>try{if(JSON.parse(localStorage.getItem('powergym_cfg_v1')||'{}').pin)document.documentElement.classList.add('locked')}catch(e){}</script>
+<link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#0b0b0d;--panel:#17171b;--panel2:#202025;--line:#303037;--text:#f5f5f5;--muted:#a3a3ad;--red:#e32636;--green:#31c477;--yellow:#f2bd4b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:24px 18px 18px;background:linear-gradient(135deg,#19191d,#09090a);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-.head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;letter-spacing:2px;font-size:20px}.brand span{color:var(--red)}.sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-main{max-width:760px;margin:auto;padding:18px 14px 100px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 18px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 12px;min-width:0}
-.stat small{color:var(--muted);font-size:11px;display:block}.stat strong{font-size:25px;display:block;margin-top:4px}
-.stat.red strong{color:var(--red)}.stat.yellow strong{color:var(--yellow)}
+:root{--bg:#0c0c0e;--panel:#161619;--panel2:#212126;--line:#2d2d34;--text:#f4f1ee;--muted:#9b9aa5;--red:#e0222d;--green:#3ccf86;--yellow:#f2bd4b;--h:'Barlow Condensed',Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:15px/1.4 Barlow,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(700px 360px at 100% 0,#e0222d26,transparent 65%),radial-gradient(500px 300px at 0 60%,#e0222d10,transparent 70%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bg-electric{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.34;background:radial-gradient(ellipse at 0% 28%,#e0222d12,transparent 32%),radial-gradient(ellipse at 100% 72%,#e0222d14,transparent 34%)}
+.bg-electric svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 5px #e0222d88)}
+.bg-electric .thin{stroke:#e0222d;stroke-width:1.4;opacity:.72}
+.bg-electric .bright{stroke:#ff2635;stroke-width:2.2;opacity:.48}
+main{position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#151517,#0b0b0d);padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 40%,97% 100%,94% 30%,90% 85%,86% 25%,81% 100%,77% 35%,72% 90%,67% 30%,62% 100%,57% 40%,52% 85%,47% 25%,42% 100%,37% 35%,32% 90%,27% 30%,22% 100%,17% 40%,12% 85%,7% 30%,3% 100%,0 45%)}
+.bolts{position:absolute;right:0;top:0;height:100%;width:72%;pointer-events:none;filter:drop-shadow(0 0 4px #e0222d)}
+.bolts path{stroke-dasharray:1;animation:zap .9s ease-out}
+@keyframes zap{from{stroke-dashoffset:1}}
+@media(prefers-reduced-motion:reduce){.bolts path{animation:none}}
+.head{position:relative;max-width:760px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;border-radius:50%;border:2px solid var(--red);box-shadow:0 0 14px #e0222d88;flex:none}
+.brand{font:800 30px/1 var(--h);letter-spacing:1.5px}
+.sub{font-size:12px;letter-spacing:.2em;color:var(--muted);margin-top:4px}
+.head #bkBtn{margin-left:auto}.head #setBtn{padding:8px 10px}
+main{max-width:760px;margin:auto;padding:28px 14px 90px}
+button,.filebtn{font:700 14px Barlow,sans-serif;border:0;border-radius:10px;padding:11px 15px;min-height:42px;cursor:pointer;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:linear-gradient(180deg,#ee2c37,#b3141e);color:#fff;box-shadow:0 2px 12px #e0222d44}
+.secondary,.ghost{background:var(--panel2);border:1px solid var(--line)}
+.ghost{background:#ffffff0f;padding:8px 12px;min-height:38px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow)}.dot.g{background:var(--green);box-shadow:0 0 8px var(--green)}
+svg.i{width:16px;height:16px;fill:currentColor}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#2a1013;border:1px solid #5a1a21;border-radius:12px;padding:11px 12px;margin-bottom:14px}
+.banner button{padding:8px 12px;min-height:36px;flex:none}
+.bbtns{display:flex;gap:6px;flex:none}.bbtns .secondary{padding:8px 12px;font-size:18px;line-height:1}
+.wa{background:linear-gradient(180deg,#27b866,#14814a);color:#fff;box-shadow:0 2px 10px #27b86633}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.stat{display:block;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.stat small{display:block;color:var(--muted);font:600 13px Barlow,sans-serif}
+.stat strong{display:block;font:800 34px/1 var(--h);margin-top:6px}
+.stat.on{border-color:var(--red);box-shadow:0 0 16px #e0222d44}
+.stat[data-f=late] strong{color:var(--red)}.stat[data-f=soon] strong{color:var(--yellow)}
 .search{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 13px;margin-bottom:12px}
-.search input{background:none;border:0;outline:0;color:var(--text);padding:14px 9px;width:100%;font-size:15px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-button,.filebtn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer}
-.primary{background:var(--red);color:white}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.member{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:9px}
+.search:focus-within{border-color:var(--red)}
+.search input{background:none;border:0;outline:0;color:var(--text);padding:14px 9px;width:100%;font:16px Barlow,sans-serif}
+.listtools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+.listtools .field{margin:0;min-width:0}
+.listtools .field label{font-size:12px;margin:0 0 5px 2px}
+.listtools select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 9px;font:13px Barlow,sans-serif;min-width:0}
+.listtools select:focus{outline:2px solid var(--red);outline-offset:1px}
+#addBtn{width:100%;margin-bottom:10px}
+.backups{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px}
+.backups>*{padding:8px 6px;font-size:13px;line-height:1.15;text-align:center}
+.backups .save{border-color:var(--red);box-shadow:0 0 10px #e0222d33}
+.member{background:linear-gradient(135deg,var(--panel),#121215);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.member.s-late{border-left-color:var(--red)}.member.s-soon{border-left-color:var(--yellow)}.member.s-ok{border-left-color:#1f6b46}
 .membertop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.name{font-weight:750;font-size:16px}.phone,.date{font-size:12px;color:var(--muted);margin-top:4px}
-.pill{font-size:10px;font-weight:800;border-radius:30px;padding:5px 8px;white-space:nowrap}
-.ok{background:#123b2a;color:#65e3a0}.soon{background:#493814;color:#ffd36a}.late{background:#481c22;color:#ff858e}
-.memberfoot{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.memberfoot button{padding:8px 10px;font-size:12px}
-.empty{text-align:center;color:var(--muted);padding:35px 10px;background:var(--panel);border:1px dashed var(--line);border-radius:14px}
-dialog{width:min(94vw,480px);border:1px solid var(--line);border-radius:18px;background:#17171b;color:var(--text);padding:0;max-height:90vh}
-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
-.modalhead{padding:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.modalbody{padding:17px;overflow:auto}.field{margin-bottom:13px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
-.field input,.field textarea{width:100%;background:#0d0d10;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;outline:none}
-.field input:focus{border-color:var(--red)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.name{font:800 21px/1.1 var(--h);letter-spacing:.5px}.phone,.date{font-size:13px;color:var(--muted);margin-top:4px}.date b{color:var(--text)}
+.pill{font-size:11px;font-weight:700;border-radius:30px;padding:5px 9px;white-space:nowrap}
+.pill.ok{background:#11301f;color:#5fe0a0}.pill.soon{background:#3d2f0e;color:#ffd36a}.pill.late{background:#3d1217;color:#ff7f88}
+.memberfoot{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.memberfoot button{padding:8px 10px;min-height:38px;font-size:13px;gap:5px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;background:var(--panel);border:1px dashed #5a1a21;border-radius:12px}
+.empty svg{width:34px;height:34px;fill:var(--red);filter:drop-shadow(0 0 8px var(--red));margin-bottom:8px}
+dialog{width:min(94vw,480px);border:1px solid var(--line);border-radius:16px;background:#151518;color:var(--text);padding:0;max-height:90vh}
+dialog::backdrop{background:#000c;backdrop-filter:blur(3px)}
+.modalhead{padding:16px 18px;border-bottom:2px solid var(--red);display:flex;justify-content:space-between;align-items:center;font:800 22px var(--h);letter-spacing:.5px}
+.modalbody{padding:17px;overflow:auto}.field{margin-bottom:13px}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.field select{width:100%;background:#0d0d10;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Barlow,sans-serif;outline:none}
+.field select:focus{border-color:var(--red)}
+.field input,.field textarea{width:100%;background:#0d0d10;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Barlow,sans-serif;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--red)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .modalactions{display:flex;gap:8px;padding:0 17px 17px}.modalactions button{flex:1}
-.close{background:none;color:var(--muted);font-size:22px;padding:0 6px}
-.history{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
-footer{text-align:center;color:#777;font-size:11px;padding:20px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f5f5f5;color:#111;padding:11px 16px;border-radius:30px;font-size:13px;font-weight:700;display:none;z-index:10;max-width:90vw}
+.close{background:none;color:var(--muted);font-size:26px;padding:0 8px;min-height:0}
+.history,.note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.detail-actions button{width:100%;padding:10px 8px;font-size:13px}.detail-actions #waBtn{grid-column:1/-1}
+.chips{display:flex;gap:8px}.chips button{min-height:36px;padding:6px 12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:14px}.check input{accent-color:var(--red);width:20px;height:20px;flex:none}
+.actions2{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.snap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.snap small{display:block;color:var(--muted)}.snap button{min-height:36px;padding:6px 12px}
+footer{text-align:center;color:#8a8a94;font-size:13px;padding:22px 10px 0}
+.zap{display:block;width:240px;max-width:70%;margin:0 auto 12px;filter:drop-shadow(0 0 4px var(--red))}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--text);color:#111;padding:11px 18px;border-radius:30px;font-size:14px;font-weight:700;display:none;z-index:10;max-width:90vw;border-bottom:3px solid var(--red)}
 input[type=file]{display:none}
-@media(max-width:380px){.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.formgrid{grid-template-columns:1fr}}
+hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
+.reccode{font:800 30px/1.2 var(--h);letter-spacing:.12em;text-align:center;background:#0d0d10;border:1px dashed var(--red);border-radius:12px;padding:16px;margin:12px 0;user-select:all}
+#lock{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 340px at 50% 0,#e0222d30,transparent 70%),var(--bg)}
+#lock[hidden]{display:none}
+html.locked body>*:not(#lock){visibility:hidden}
+html.locked,html.locked body{overflow:hidden;height:100%}
+.lockbox{width:min(100%,340px);text-align:center}
+.lockbox .logo{width:84px;height:84px;margin-bottom:12px}
+.lockbox .brand{margin-bottom:18px}
+#lockMsg{color:var(--muted);margin:0 0 12px}
+#lockIn{width:100%;text-align:center;font:700 28px Barlow,sans-serif;letter-spacing:.4em;background:#0d0d10;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;outline:none}
+#lockIn:focus{border-color:var(--red)}
+#lockIn[type=text]{letter-spacing:.12em;font-size:20px}
+#lockErr{min-height:20px;color:var(--red);font-size:14px;margin:10px 0}
+.lockbox .primary{width:100%}.lockbox .ghost{margin-top:10px}
+@media(max-width:380px){.detail-actions{grid-template-columns:1fr}.detail-actions #waBtn{grid-column:auto}.listtools{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:28px}.formgrid{grid-template-columns:1fr}.brand{font-size:26px}}
 </style>
 </head>
 <body>
-<header><div class="head"><div><div class="brand">POWER <span>GYM</span></div><div class="sub">CONTROL DE SOCIOS</div></div><div style="font-size:11px;color:var(--muted)">ADMINISTRACIÓN</div></div></header>
+<div class="bg-electric" aria-hidden="true">
+ <svg viewBox="0 0 1440 1000" preserveAspectRatio="none" fill="none">
+  <g stroke-linecap="round" stroke-linejoin="round">
+   <path class="bright" d="M0 115 54 142 92 126 132 177 111 188 174 226 151 240 194 278"/>
+   <path class="thin" d="M0 420 34 398 61 435 91 420 126 468 110 482 154 510"/>
+   <path class="bright" d="M1440 160 1388 188 1351 164 1304 218 1327 230 1264 276 1288 292 1239 330"/>
+   <path class="thin" d="M1440 520 1401 495 1373 530 1342 514 1308 560 1325 575 1280 612"/>
+   <path class="bright" d="M0 790 48 765 82 802 119 778 158 828 139 844 187 882"/>
+   <path class="thin" d="M1440 850 1395 824 1362 858 1326 836 1289 883 1307 899 1260 936"/>
+   <path class="thin" d="M250 0 276 34 259 61 296 92"/>
+   <path class="thin" d="M1180 1000 1207 963 1191 937 1227 902"/>
+  </g>
+ </svg>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol><symbol id="gear" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol><symbol id="chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></symbol></svg>
+<header>
+ <svg class="bolts" viewBox="0 0 400 100" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke="#e0222d" stroke-width="1.6"><path pathLength="1" d="M400 6L352 24 340 18 300 46 316 50 262 84 274 88 240 100"/><path pathLength="1" d="M300 46L286 40 266 52"/><path pathLength="1" d="M352 24L368 42 358 46"/></g></svg>
+ <div class="head">
+  <img class="logo" id="logo" src="data:image/webp;base64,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" alt="Logo de Power Gym Pichanal">
+  <div><div class="brand">POWER GYM</div><div class="sub">Control de socios</div></div>
+  <button class="ghost" id="bkBtn"><i class="dot" id="dot"></i>Copias</button>
+  <button class="ghost" id="setBtn" aria-label="Ajustes"><svg class="i"><use href="#gear"/></svg></button>
+ </div>
+</header>
 <main>
+<div id="banner"></div>
 <section class="stats">
- <div class="stat"><small>Socios</small><strong id="total">0</strong></div>
- <div class="stat red"><small>Vencidos</small><strong id="expired">0</strong></div>
- <div class="stat yellow"><small>Por vencer</small><strong id="soon">0</strong></div>
+ <button class="stat on" data-f="all"><small>Socios</small><strong id="total">0</strong></button>
+ <button class="stat" data-f="late"><small>Vencidos</small><strong id="expired">0</strong></button>
+ <button class="stat" data-f="soon"><small>Por vencer</small><strong id="soon">0</strong></button>
 </section>
 <div class="search"><span>⌕</span><input id="search" placeholder="Buscar por nombre o apellido..." autocomplete="off"></div>
-<div class="actions">
- <button class="primary" id="addBtn">＋ Agregar socio</button>
- <button class="secondary" id="exportBtn">Exportar copia</button>
+<div class="listtools">
+ <div class="field"><label for="periodFilter">Filtrar vencimientos</label><select id="periodFilter"><option value="any">Todos los vencimientos</option><option value="today">Vencen hoy</option><option value="week">Vencen esta semana</option><option value="late">Atrasados</option></select></div>
+ <div class="field"><label for="sortBy">Ordenar socios</label><select id="sortBy"><option value="surname">Por apellido (A–Z)</option><option value="name">Por nombre (A–Z)</option><option value="dueAsc">Por vencimiento (próximo primero)</option><option value="dueDesc">Por vencimiento (lejano primero)</option></select></div>
+</div>
+<button class="primary" id="addBtn"><svg class="i"><use href="#bolt"/></svg>Agregar socio</button>
+<div class="backups">
+ <button class="secondary save" id="saveBtn">Guardar copia</button>
+ <button class="secondary" id="shareBtn">Compartir copia</button>
+ <button class="secondary" id="exportBtn">Descargar copia</button>
  <label class="filebtn secondary" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json">
 </div>
 <div id="list"></div>
-<footer>Los datos se guardan en este dispositivo y navegador.<br>Exportá una copia periódicamente para evitar perderlos.</footer>
+<footer>
+ <svg class="zap" viewBox="0 0 240 16" aria-hidden="true"><path fill="none" stroke="#e0222d" stroke-width="1.6" d="M0 8H84L92 2 100 14 108 4 116 12 124 8H240"/></svg>
+ Los datos se guardan en este dispositivo y cada cambio genera una copia automática.
+</footer>
 </main>
+
 <dialog id="memberDialog">
- <div class="modalhead"><strong id="dialogTitle">Nuevo socio</strong><button class="close" id="closeDialog">×</button></div>
+ <div class="modalhead"><span id="dialogTitle">Nuevo socio</span><button class="close" id="closeDialog" aria-label="Cerrar">×</button></div>
  <form id="memberForm">
  <div class="modalbody">
   <input type="hidden" id="memberId">
@@ -82,49 +178,437 @@ input[type=file]{display:none}
  <div class="modalactions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Guardar socio</button></div>
  </form>
 </dialog>
+
 <dialog id="detailDialog">
- <div class="modalhead"><strong id="detailTitle">Socio</strong><button class="close" id="closeDetail">×</button></div>
+ <div class="modalhead"><span id="detailTitle">Socio</span><button class="close" id="closeDetail" aria-label="Cerrar">×</button></div>
  <div class="modalbody" id="detailBody"></div>
  <div class="modalactions"><button class="secondary" id="detailCloseBtn">Cerrar</button></div>
 </dialog>
+
+<dialog id="renewDialog">
+ <form id="renewForm">
+ <div class="modalhead"><span id="rTitle">Renovar</span><button type="button" class="close" id="rClose" aria-label="Cerrar">×</button></div>
+ <div class="modalbody">
+  <div class="field"><label for="rDue">Nuevo vencimiento</label><input id="rDue" type="date" required></div>
+  <div class="chips"><button type="button" class="secondary" data-m="1">+1 mes</button><button type="button" class="secondary" data-m="3">+3 meses</button></div>
+ </div>
+ <div class="modalactions"><button type="button" class="secondary" id="rCancel">Cancelar</button><button class="primary">Registrar pago</button></div>
+ </form>
+</dialog>
+
+<dialog id="askDialog">
+ <form method="dialog">
+ <div class="modalhead"><span id="askT"></span></div>
+ <div class="modalbody"><p id="askM" style="margin:0;color:var(--muted)"></p></div>
+ <div class="modalactions"><button value="cancel" class="secondary">Cancelar</button><button value="ok" class="primary" id="askOk"></button></div>
+ </form>
+</dialog>
+
+<dialog id="waChoiceDialog">
+ <div class="modalhead"><span>¿Desde qué WhatsApp querés escribir?</span><button class="close" id="waChoiceClose" aria-label="Cerrar">×</button></div>
+ <div class="modalbody">
+  <p class="note" style="margin-top:0">Elegí la aplicación para este mensaje de Power Gym.</p>
+  <div class="actions2" style="display:grid;grid-template-columns:1fr">
+   <button type="button" class="wa" id="waBusinessChoice">WhatsApp Business · Gimnasio</button>
+   <button type="button" class="secondary" id="waPersonalChoice">WhatsApp personal</button>
+  </div>
+ </div>
+ <div class="modalactions"><button type="button" class="secondary" id="waChoiceCancel">Cancelar</button></div>
+</dialog>
+
+<dialog id="bkDialog">
+ <div class="modalhead"><span>Copias de seguridad</span><button class="close" id="bkClose" aria-label="Cerrar">×</button></div>
+ <div class="modalbody">
+  <p class="note" style="margin-top:0">Cada cambio se guarda solo en una copia dentro de este dispositivo (30 días). Las copias que guardás a mano con “Guardar copia” se conservan aparte.</p>
+  <div class="banner" style="margin:10px 0"><span id="backupStatus">Estado de la última copia externa</span></div>
+  <label class="check"><input type="checkbox" id="autoDl"><span>Descargar un archivo de respaldo una vez al día, al abrir la página</span></label>
+  <b>Copias guardadas</b>
+  <div id="snaps"></div>
+  <p class="note">Si borrás los datos del navegador, estas copias también se pierden. Guardá los archivos descargados en otro lugar, como Google Drive.</p>
+ </div>
+</dialog>
+
+<dialog id="setDialog">
+ <div class="modalhead"><span>Ajustes</span><button class="close" id="setClose" aria-label="Cerrar">×</button></div>
+ <div class="modalbody">
+  <div class="field"><label for="soonDays">Marcar “Por vencer” cuando falten (días)</label><input id="soonDays" type="number" min="1" max="30" inputmode="numeric"></div>
+  <p class="note" style="margin-top:0">Los socios que vencen dentro de ese plazo se ven en amarillo y reciben un recordatorio por WhatsApp.</p>
+  <hr class="sep">
+  <b>Mensajes de WhatsApp</b>
+  <div class="field" style="margin-top:10px"><label for="waMode">Aplicación para los mensajes de Power Gym</label><select id="waMode"><option value="business">Usar únicamente WhatsApp Business</option><option value="choose">Preguntarme cada vez</option></select></div>
+  <p class="note" style="margin-top:0">La opción predeterminada abre WhatsApp Business directamente. Si elegís preguntar, podrás seleccionar Business o WhatsApp personal en cada mensaje. Esto no cambia cómo se abren los enlaces fuera de Power Gym.</p>
+  <hr class="sep">
+  <b>Bloqueo con PIN</b>
+  <p class="note" id="pinNote"></p>
+  <div class="field" id="lockAfterF"><label for="lockAfter">Volver a pedir el PIN si salís de la app por más de</label><select id="lockAfter"><option value="60">1 minuto</option><option value="300">5 minutos</option><option value="900">15 minutos</option></select></div>
+  <div class="actions2" id="pinBtns"></div>
+ </div>
+ <div class="modalactions"><button class="secondary" id="setDone">Cerrar</button></div>
+</dialog>
+
+<dialog id="pinDialog">
+ <form id="pinForm">
+  <div class="modalhead"><span id="pinTitle">PIN</span><button type="button" class="close" id="pinClose" aria-label="Cerrar">×</button></div>
+  <div class="modalbody">
+   <div class="field" id="pCurF"><label for="pCur">PIN actual</label><input id="pCur" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></div>
+   <div id="pNewF">
+    <div class="field"><label for="pNew">Nuevo PIN (4 a 6 números)</label><input id="pNew" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></div>
+    <div class="field"><label for="pNew2">Repetí el PIN</label><input id="pNew2" type="password" inputmode="numeric" autocomplete="off" maxlength="6"></div>
+   </div>
+   <p class="note" id="pErr" style="color:var(--red);margin:0"></p>
+  </div>
+  <div class="modalactions"><button type="button" class="secondary" id="pinCancel">Cancelar</button><button class="primary" id="pinOk">Guardar</button></div>
+ </form>
+</dialog>
+
+<dialog id="recDialog">
+ <div class="modalhead"><span>Código de recuperación</span></div>
+ <div class="modalbody">
+  <p style="margin:0">Anotalo en un papel o guardalo en un lugar seguro. <b>Se muestra una sola vez.</b></p>
+  <div class="reccode" id="recCode"></div>
+  <p class="note" style="margin:0">Si algún día olvidás el PIN, este código te deja entrar y quita el PIN. Sin el código, no hay forma de recuperar el acceso.</p>
+ </div>
+ <div class="modalactions"><button type="button" class="secondary" id="recCopy">Copiar</button><button type="button" class="primary" id="recOk">Ya lo anoté</button></div>
+</dialog>
 <div id="toast"></div>
+
+<div id="lock" hidden>
+ <form class="lockbox" id="lockForm" autocomplete="off">
+  <img class="logo" id="lockLogo" alt="">
+  <div class="brand">POWER GYM</div>
+  <p id="lockMsg">Ingresá tu PIN</p>
+  <input id="lockIn" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN">
+  <div id="lockErr" role="alert"></div>
+  <button class="primary" type="submit">Entrar</button>
+  <button class="ghost" type="button" id="lockForgot">Olvidé mi PIN</button>
+ </form>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
-const KEY='powergym_members_v1';
-let members=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
-function save(){localStorage.setItem(KEY,JSON.stringify(members));render()}
-function today(){let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const KEY='powergym_members_v1',CFG='powergym_cfg_v1';
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+$('logo').src=$('logo').src;
+let members=load(),cfg=loadCfg(),flt='all',recov=null,snapCache=[],renewM=null,renewBase='';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function loadCfg(){try{const c={auto:false,lastDl:'',lastDay:'',soonDays:5,lockAfter:60,...JSON.parse(localStorage.getItem(CFG)||'{}')};if(c.v!==2){c.auto=false;c.v=2}return c}catch(e){return{auto:false,lastDl:'',lastDay:'',soonDays:5,lockAfter:60,v:2}}}
+function saveCfg(){try{localStorage.setItem(CFG,JSON.stringify(cfg))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(members))}catch(e){toast('No se pudo guardar: falta espacio')}render();snap()}
+
+/* ---------- Copias automáticas (IndexedDB) ---------- */
+const DB={open(){return this._p||(this._p=new Promise((ok,no)=>{const r=indexedDB.open('powergym',1);r.onupgradeneeded=()=>r.result.createObjectStore('b',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+ async tx(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('b',mode),q=fn(t.objectStore('b'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})}};
+function dot(ok){$('dot').className='dot'+(ok?' g':'')}
+let snapT;function snap(){dot(false);clearTimeout(snapT);snapT=setTimeout(()=>putSnap('d-'+today()),800)}
+async function putSnap(id){if(!members.length)return;try{await DB.tx('readwrite',s=>s.put({id,at:Date.now(),members}));await prune();dot(true)}catch(e){dot(false)}}
+async function snaps(){try{return(await DB.tx('readonly',s=>s.getAll())).sort((a,b)=>b.at-a.at)}catch(e){return[]}}
+async function prune(){const all=await snaps();for(const g of['d','m','p'])for(const x of all.filter(x=>x.id[0]===g).slice({d:30,m:15,p:8}[g]))await DB.tx('readwrite',s=>s.delete(x.id))}
+
+/* ---------- Utilidades ---------- */
+const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+function today(){return iso(new Date())}
 function fmt(s){if(!s)return '—';let [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
-function status(due){let t=today();if(due<t)return ['VENCIDO','late'];let days=Math.ceil((new Date(due+'T00:00:00')-new Date(t+'T00:00:00'))/86400000);if(days<=5)return ['POR VENCER','soon'];return ['AL DÍA','ok']}
+function fmtTime(t){return new Date(t).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function dl(due){return Math.round((new Date(due+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5)}
+const soonDays=()=>Math.min(30,Math.max(1,parseInt(cfg.soonDays,10)||5));
+function status(due){let d=dl(due);return d<0?['VENCIDO','late']:d<=soonDays()?['POR VENCER','soon']:['AL DÍA','ok']}
+function rel(d){return d<0?`hace ${-d} ${-d===1?'día':'días'}`:d===0?'hoy':d===1?'mañana':`en ${d} días`}
+function addM(s,n){let [y,m,d]=s.split('-').map(Number),x=new Date(y,m-1+n,1);x.setDate(Math.min(d,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return iso(x)}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- $('total').textContent=members.length;
- $('expired').textContent=members.filter(m=>status(m.due)[0]==='VENCIDO').length;
- $('soon').textContent=members.filter(m=>status(m.due)[0]==='POR VENCER').length;
- let q=$('search').value.trim().toLocaleLowerCase('es');
- let filtered=members.filter(m=>m.name.toLocaleLowerCase('es').includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'es'));
- if(!filtered.length){$('list').innerHTML=`<div class="empty">${members.length?'No se encontraron socios.':'Todavía no hay socios registrados.<br>Presioná “Agregar socio” para comenzar.'}</div>`;return}
- $('list').innerHTML=filtered.map(m=>{let [label,cls]=status(m.due);return `<article class="member"><div class="membertop"><div><div class="name">${esc(m.name)}</div><div class="phone">${esc(m.phone||'Sin teléfono')}</div><div class="date">Vence: <b>${fmt(m.due)}</b></div></div><span class="pill ${cls}">${label}</span></div><div class="memberfoot"><button class="secondary" data-action="detail" data-id="${m.id}">Ver ficha</button><button class="secondary" data-action="edit" data-id="${m.id}">Editar</button><button class="primary" data-action="renew" data-id="${m.id}">Renovar</button></div></article>`}).join('');
+let tt;function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+function ask(t,msg,ok='Confirmar'){return new Promise(r=>{$('askT').textContent=t;$('askM').textContent=msg;$('askOk').textContent=ok;const d=$('askDialog');d.returnValue='';d.onclose=()=>r(d.returnValue==='ok');d.showModal()})}
+
+/* ---------- Pantalla ---------- */
+function surnameKey(name){
+ const parts=String(name||'').trim().split(/\s+/).filter(Boolean);
+ return (parts.length>1?parts[parts.length-1]:parts[0]||'').toLocaleLowerCase('es');
 }
-function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function render(){
+ const c=k=>members.filter(m=>status(m.due)[1]===k).length;
+ $('total').textContent=members.length;$('expired').textContent=c('late');$('soon').textContent=c('soon');
+ document.querySelectorAll('.stat').forEach(b=>b.classList.toggle('on',b.dataset.f===flt));
+ const q=$('search').value.trim().toLocaleLowerCase('es');
+ const period=$('periodFilter')?.value||'any',sort=$('sortBy')?.value||'surname';
+ const now=today(),weekEnd=iso(new Date(new Date(now+'T00:00:00').getTime()+7*864e5));
+ let f=members.filter(m=>{
+  const name=String(m.name||'').toLocaleLowerCase('es');
+  if(q&&!name.includes(q))return false;
+  if(flt!=='all'&&status(m.due)[1]!==flt)return false;
+  if(period==='today'&&m.due!==now)return false;
+  if(period==='week'&&(m.due<now||m.due>weekEnd))return false;
+  if(period==='late'&&m.due>=now)return false;
+  return true;
+ });
+ f.sort((a,b)=>{
+  if(sort==='dueAsc')return a.due.localeCompare(b.due)||a.name.localeCompare(b.name,'es');
+  if(sort==='dueDesc')return b.due.localeCompare(a.due)||a.name.localeCompare(b.name,'es');
+  if(sort==='name')return a.name.localeCompare(b.name,'es');
+  return surnameKey(a.name).localeCompare(surnameKey(b.name),'es')||a.name.localeCompare(b.name,'es');
+ });
+ if(!f.length){$('list').innerHTML=`<div class="empty"><svg><use href="#bolt"/></svg><br>${members.length?'No hay socios para mostrar con estos filtros.':'Todavía no hay socios registrados.<br>Presioná “Agregar socio” para comenzar.'}</div>`}
+ else $('list').innerHTML=f.map(m=>{const [label,cls]=status(m.due),d=dl(m.due);return `<article class="member s-${cls}"><div class="membertop"><div><div class="name">${esc(m.name)}</div><div class="phone">${esc(m.phone||'Sin teléfono')}</div><div class="date">${d<0?'Venció':'Vence'} el <b>${fmt(m.due)}</b> (${rel(d)})</div></div><span class="pill ${cls}">${label}</span></div><div class="memberfoot"><button class="secondary" data-action="detail" data-id="${m.id}">Ver ficha</button><button class="secondary" data-action="edit" data-id="${m.id}">Editar</button>${cls!=='ok'&&m.phone?`<button class="wa" data-action="wa" data-id="${m.id}"><svg class="i"><use href="#chat"/></svg>WhatsApp</button>`:''}<button class="primary" data-action="renew" data-id="${m.id}">Renovar</button></div></article>`}).join('');
+ renderBanner();
+}
+function renderBanner(){
+ let h='';
+ if(!members.length&&recov)h=`<div class="banner"><span>Encontramos una copia del <b>${fmtTime(recov.at)}</b> con ${recov.members.length} socios.</span><button class="primary" data-b="rec">Restaurar</button></div>`;
+ else if(members.length){const d=cfg.lastDl?Math.floor((Date.now()-new Date(cfg.lastDl))/864e5):null;
+  if(d===null||d>=7)h=`<div class="banner"><span>${d===null?'Todavía no descargaste una copia de tus socios.':`Hace ${d} días que no descargás una copia.`}</span><button class="primary" data-b="dl">Descargar</button></div>`}
+ if(canInstall())h+=`<div class="banner"><span>Instalá Power Gym con su icono oficial y acceso directo desde la pantalla principal.</span><div class="bbtns"><button class="primary" data-b="inst">Instalar</button><button class="secondary" data-b="instNo" aria-label="Ocultar aviso">×</button></div></div>`;
+ $('banner').innerHTML=h;
+}
+
+/* ---------- Socios ---------- */
 function openForm(m=null){
  $('memberForm').reset();$('memberId').value=m?.id||'';$('dialogTitle').textContent=m?'Editar socio':'Nuevo socio';
- $('fullName').value=m?.name||'';$('phone').value=m?.phone||'';$('joined').value=m?.joined||today();$('paid').value=m?.paid||'';$('due').value=m?.due||'';$('notes').value=m?.notes||'';
+ $('fullName').value=m?.name||'';$('phone').value=m?.phone||'';$('joined').value=m?.joined||today();$('paid').value=m?m.paid||'':today();$('due').value=m?.due||addM(today(),1);$('notes').value=m?.notes||'';
  $('memberDialog').showModal();
 }
-function closeForm(){$('memberDialog').close()}
-$('addBtn').onclick=()=>openForm();$('closeDialog').onclick=closeForm;$('cancelBtn').onclick=closeForm;$('search').oninput=render;
-$('memberForm').onsubmit=e=>{e.preventDefault();let id=$('memberId').value||crypto.randomUUID();let old=members.find(m=>m.id===id);let m={id,name:$('fullName').value.trim(),phone:$('phone').value.trim(),joined:$('joined').value,paid:$('paid').value,due:$('due').value,notes:$('notes').value.trim(),history:old?.history||[]};if(old)members=members.map(x=>x.id===id?m:x);else members.push(m);save();closeForm();toast('Socio guardado correctamente')};
-$('list').onclick=e=>{let b=e.target.closest('button[data-action]');if(!b)return;let m=members.find(x=>x.id===b.dataset.id);if(!m)return;
- if(b.dataset.action==='edit')openForm(m);
- if(b.dataset.action==='renew'){let newDue=prompt('Ingresá la nueva fecha de vencimiento (AAAA-MM-DD):',m.due);if(!newDue)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(newDue)||isNaN(new Date(newDue+'T00:00:00').getTime())){toast('Fecha no válida');return}m.history.push({paid:today(),due:newDue});m.paid=today();m.due=newDue;save();toast('Renovación registrada')}
- if(b.dataset.action==='detail')showDetail(m);
+const closeForm=()=>$('memberDialog').close();
+$('addBtn').onclick=()=>openForm();$('closeDialog').onclick=closeForm;$('cancelBtn').onclick=closeForm;$('search').oninput=render;$('periodFilter').onchange=render;$('sortBy').onchange=render;
+document.querySelector('.stats').onclick=e=>{const b=e.target.closest('.stat');if(!b)return;flt=b.dataset.f===flt?'all':b.dataset.f;render()};
+$('memberForm').onsubmit=async e=>{e.preventDefault();const id=$('memberId').value||uid(),old=members.find(m=>m.id===id);
+ const m={id,name:$('fullName').value.trim(),phone:$('phone').value.trim(),joined:$('joined').value,paid:$('paid').value,due:$('due').value,notes:$('notes').value.trim(),history:old?.history||[]};
+ if(old)members=members.map(x=>x.id===id?m:x);else members.push(m);save();closeForm();toast('Socio guardado correctamente');
+ if(!old&&m.phone&&await ask('Enviar bienvenida',`¿Querés preparar un mensaje de bienvenida por WhatsApp para ${m.name}?`,'Abrir WhatsApp'))sendWelcomeWA(m);
 };
-function showDetail(m){let [label,cls]=status(m.due);$('detailTitle').textContent=m.name;$('detailBody').innerHTML=`<div class="pill ${cls}">${label}</div><p><b>Teléfono:</b> ${esc(m.phone||'—')}</p><p><b>Inscripción:</b> ${fmt(m.joined)}</p><p><b>Último pago:</b> ${fmt(m.paid)}</p><p><b>Vencimiento:</b> ${fmt(m.due)}</p><p><b>Notas:</b> ${esc(m.notes||'—')}</p><div class="history"><b>Historial de renovaciones</b><br>${m.history?.length?m.history.slice().reverse().map(h=>`${fmt(h.paid)} → vencimiento ${fmt(h.due)}`).join('<br>'):'Todavía no hay renovaciones registradas.'}</div><button class="secondary" style="margin-top:15px;color:#ff858e" id="deleteBtn">Eliminar socio</button>`;$('detailDialog').showModal();$('deleteBtn').onclick=()=>{if(confirm('¿Eliminar definitivamente a '+m.name+'?')){members=members.filter(x=>x.id!==m.id);save();$('detailDialog').close();toast('Socio eliminado')}}}
-$('closeDetail').onclick=()=>$('detailDialog').close();$('detailCloseBtn').onclick=()=>$('detailDialog').close();
-$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Power Gym',version:1,exportedAt:new Date().toISOString(),members},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='power-gym-respaldo-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Copia de seguridad exportada')};
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let arr=Array.isArray(data)?data:data.members;if(!Array.isArray(arr))throw Error();if(confirm(`Se importarán ${arr.length} socios. Esto reemplazará la lista actual. ¿Continuar?`)){members=arr;save();toast('Copia importada correctamente')}}catch(err){alert('No se pudo leer el archivo de respaldo.')}e.target.value=''};
-render();
+$('list').onclick=e=>{const b=e.target.closest('button[data-action]');if(!b)return;const m=members.find(x=>x.id===b.dataset.id);if(!m)return;
+ if(b.dataset.action==='edit')openForm(m);
+ if(b.dataset.action==='renew')openRenew(m);
+ if(b.dataset.action==='detail')showDetail(m);
+ if(b.dataset.action==='wa')sendWA(m)};
+
+function openRenew(m){renewM=m;renewBase=m.due>=today()?m.due:today();$('rTitle').textContent='Renovar a '+m.name;$('rDue').value=addM(renewBase,1);$('renewDialog').showModal()}
+document.querySelectorAll('#renewDialog [data-m]').forEach(b=>b.onclick=()=>$('rDue').value=addM(renewBase,+b.dataset.m));
+$('rClose').onclick=$('rCancel').onclick=()=>$('renewDialog').close();
+$('renewForm').onsubmit=e=>{e.preventDefault();const m=renewM,due=$('rDue').value;(m.history=m.history||[]).push({paid:today(),due});m.paid=today();m.due=due;save();$('renewDialog').close();toast('Renovación registrada')};
+
+function showDetail(m){const [label,cls]=status(m.due);$('detailTitle').textContent=m.name;
+ const days=dl(m.due),remaining=days<0?`Vencida hace ${-days} ${-days===1?'día':'días'}`:days===0?'Vence hoy':`Vence ${rel(days)}`;
+ $('detailBody').innerHTML=`<div class="pill ${cls}" style="display:inline-block">${label}</div><p><b>Estado de cuota:</b> ${remaining}</p><p><b>Teléfono:</b> ${esc(m.phone||'—')}</p><p><b>Inscripción:</b> ${fmt(m.joined)}</p><p><b>Último pago:</b> ${fmt(m.paid)}</p><p><b>Vencimiento:</b> ${fmt(m.due)}</p><p><b>Notas:</b> ${esc(m.notes||'—')}</p><div class="history"><b>Historial de renovaciones</b><br>${m.history?.length?m.history.slice().reverse().map(h=>`${fmt(h.paid)} → vencimiento ${fmt(h.due)}`).join('<br>'):'Todavía no hay renovaciones registradas.'}</div><div class="detail-actions"><button class="secondary" id="detailEdit">Editar ficha</button><button class="primary" id="detailRenew">Renovar cuota</button>${m.phone?`<button class="wa" id="waBtn"><svg class="i"><use href="#chat"/></svg>WhatsApp Business</button>`:''}</div><button class="secondary" style="margin-top:12px;color:#ff7f88;width:100%" id="deleteBtn">Eliminar socio</button>`;
+ $('detailDialog').showModal();
+ $('detailEdit').onclick=()=>{$('detailDialog').close();openForm(m)};
+ $('detailRenew').onclick=()=>{$('detailDialog').close();openRenew(m)};
+ if($('waBtn'))$('waBtn').onclick=()=>sendWA(m);
+ $('deleteBtn').onclick=async()=>{if(await ask('Eliminar socio',`Se eliminará definitivamente a ${m.name}. Antes se guarda una copia de seguridad.`,'Eliminar')){await putSnap('p-'+Date.now());members=members.filter(x=>x.id!==m.id);save();$('detailDialog').close();toast('Socio eliminado')}}}
+$('closeDetail').onclick=$('detailCloseBtn').onclick=()=>$('detailDialog').close();
+
+/* ---------- WhatsApp ---------- */
+function waNum(raw){
+ let s=String(raw||'').replace(/\D/g,'').replace(/^00/,'');
+ if(s.startsWith('54')){s=s.slice(2);if(s[0]==='9')s=s.slice(1)}
+ s=s.replace(/^0/,'');
+ if(s.length===12)for(const a of[2,3,4])if(s.substr(a,2)==='15'){s=s.slice(0,a)+s.slice(a+2);break}
+ return s.length===10?'549'+s:'';
+}
+let pendingWAMessage=null;
+function openWhatsAppApp(n,msg,app){
+ const pkg=app==='business'?'com.whatsapp.w4b':'com.whatsapp';
+ const query='phone='+encodeURIComponent(n)+'&text='+encodeURIComponent(msg);
+ // Android Chrome interpreta el paquete indicado y abre esa app concreta.
+ const intent='intent://send?'+query+'#Intent;scheme=whatsapp;package='+pkg+';end';
+ if(/Android/i.test(navigator.userAgent)){
+  location.href=intent;
+ }else{
+  // En otros dispositivos se conserva el enlace web estándar.
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank','noopener');
+ }
+}
+function dispatchWhatsApp(n,msg){
+ if(cfg.waMode==='choose'){
+  pendingWAMessage={n,msg};
+  $('waChoiceDialog').showModal();
+ }else{
+  openWhatsAppApp(n,msg,'business');
+ }
+}
+$('waBusinessChoice').onclick=()=>{if(pendingWAMessage)openWhatsAppApp(pendingWAMessage.n,pendingWAMessage.msg,'business');pendingWAMessage=null;$('waChoiceDialog').close()};
+$('waPersonalChoice').onclick=()=>{if(pendingWAMessage)openWhatsAppApp(pendingWAMessage.n,pendingWAMessage.msg,'personal');pendingWAMessage=null;$('waChoiceDialog').close()};
+$('waChoiceClose').onclick=$('waChoiceCancel').onclick=()=>{pendingWAMessage=null;$('waChoiceDialog').close()};
+
+function sendWelcomeWA(m){
+ const n=waNum(m.phone),nom0=m.name.trim().split(/\s+/)[0],nom=nom0.charAt(0).toUpperCase()+nom0.slice(1).toLowerCase();
+ if(!n)return toast('Revisá el teléfono de '+nom);
+ const msg=`¡Hola ${nom}! 👋 Te damos la bienvenida a Power Gym. Gracias por sumarte a nuestra comunidad. ¡Te esperamos para entrenar y alcanzar tus objetivos! 💪`;
+ dispatchWhatsApp(n,msg);
+}
+function sendWA(m){
+ const n=waNum(m.phone),nom0=m.name.trim().split(/\s+/)[0],nom=nom0.charAt(0).toUpperCase()+nom0.slice(1).toLowerCase();
+ if(!n)return toast('Revisá el teléfono de '+nom+' (ej. 388 4123456)');
+ const d=dl(m.due),hi=`Hola ${nom}! Te escribimos de Power Gym. `;
+ const msg=d<0?hi+`Tu cuota venció el ${fmt(m.due)} (${rel(d)}). ¿Querés renovarla? ¡Te esperamos para seguir entrenando!`
+  :d<=soonDays()?hi+`Tu cuota vence ${d===0?'hoy':`el ${fmt(m.due)} (${rel(d)})`}. ¡Te esperamos para renovarla y seguir entrenando!`
+  :hi;
+ dispatchWhatsApp(n,msg);
+}
+
+/* ---------- Instalar como app (PWA) ---------- */
+let instEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const canInstall=()=>!standalone()&&!cfg.noInstall&&/^https?:$/.test(location.protocol)&&(!!instEvt||isIOS);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;renderBanner()});
+addEventListener('appinstalled',()=>{instEvt=null;renderBanner();toast('App instalada')});
+function setupPWA(){
+ const img=$('logo');
+ const go=()=>{try{
+  const mk=n=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#0c0c0e';x.fillRect(0,0,n,n);const k=n*.8;x.drawImage(img,(n-k)/2,(n-k)/2,k,k);return c.toDataURL('image/png')};
+  $('touch').href='./icon-192.png';
+  if(/^https?:$/.test(location.protocol)){
+   navigator.serviceWorker?.register('./sw.js',{scope:'./'}).catch(()=>{});
+  }
+ }catch(e){}};
+ img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true});
+}
+async function doInstall(){
+ if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;renderBanner()}
+ else await ask('Instalar en iPhone / iPad','Abrí esta página en Safari, tocá el botón Compartir y elegí “Agregar a pantalla de inicio”.','Entendido');
+}
+
+/* ---------- Copias: pantalla, descarga, importación ---------- */
+const backupJSON=()=>JSON.stringify({app:'Power Gym',version:2,exportedAt:new Date().toISOString(),memberCount:members.length,members},null,2);
+const backupName=()=>'power-gym-respaldo-'+today()+'.json';
+function exportFile(auto){
+ const blob=new Blob([backupJSON()],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=backupName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ cfg.lastDl=new Date().toISOString();cfg.lastDay=today();saveCfg();renderBanner();toast(auto?'Copia diaria descargada':'Copia descargada');
+}
+async function openBackup(){
+ $('autoDl').checked=cfg.auto;
+ $('backupStatus').textContent=cfg.lastDl?`Última copia descargada o compartida: ${fmtTime(new Date(cfg.lastDl).getTime())}`:'Todavía no registraste una copia externa. Descargá o compartí una copia para proteger tus socios.';
+ $('snaps').innerHTML='<p class="note">Cargando...</p>';$('bkDialog').showModal();
+ snapCache=await snaps();
+ $('snaps').innerHTML=snapCache.length?snapCache.map(x=>`<div class="snap"><div><b>${fmtTime(x.at)}</b><small>${x.members.length} socios${x.id[0]==='p'?' (copia previa a un cambio)':x.id[0]==='m'?' (copia manual)':''}</small></div><button class="secondary" data-snap="${x.id}">Restaurar</button></div>`).join(''):'<p class="note">Todavía no hay copias automáticas.</p>';
+}
+async function restore(x){
+ if(!await ask('Restaurar copia',`La lista actual (${members.length} socios) se reemplazará por la copia del ${fmtTime(x.at)} (${x.members.length} socios). La lista actual se guarda antes como copia.`,'Restaurar'))return;
+ await putSnap('p-'+Date.now());members=x.members;save();if($('bkDialog').open)$('bkDialog').close();toast('Copia restaurada');
+}
+$('bkBtn').onclick=openBackup;$('bkClose').onclick=()=>$('bkDialog').close();
+$('autoDl').onchange=e=>{cfg.auto=e.target.checked;saveCfg()};
+$('exportBtn').onclick=()=>exportFile(false);
+async function shareFile(){
+ if(!members.length)return toast('No hay socios para compartir');
+ let file=null;try{file=new File([backupJSON()],backupName(),{type:'application/json'})}catch(e){}
+ if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],title:'Copia de Power Gym',text:`Copia de seguridad de Power Gym (${members.length} socios) del ${fmt(today())}`});
+   cfg.lastDl=new Date().toISOString();saveCfg();renderBanner();toast('Copia compartida')}
+  catch(e){if(e&&e.name!=='AbortError'){exportFile(false);toast('No se pudo compartir. Se descargó la copia.')}}
+ }else{exportFile(false);toast('Este navegador no permite compartir archivos. Se descargó la copia.')}
+}
+$('shareBtn').onclick=shareFile;
+$('saveBtn').onclick=async()=>{if(!members.length)return toast('No hay socios para guardar');await putSnap('m-'+Date.now());toast('Copia guardada en este dispositivo')};
+$('snaps').onclick=e=>{const b=e.target.closest('[data-snap]');if(b)restore(snapCache.find(x=>x.id===b.dataset.snap))};
+$('banner').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='dl')exportFile(false);else if(b.dataset.b==='inst')doInstall();else if(b.dataset.b==='instNo'){cfg.noInstall=true;saveCfg();renderBanner()}else restore(recov)};
+function validDate(v){
+ if(!v)return true;
+ if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(v)))return false;
+ const d=new Date(v+'T00:00:00');return !Number.isNaN(d.getTime())&&iso(d)===v;
+}
+function validateImport(data){
+ const arr=Array.isArray(data)?data:data?.members;
+ if(!Array.isArray(arr))throw Error('Formato');
+ const seen=new Set(),ok=[];let rejected=0;
+ for(const raw of arr){
+  if(!raw||typeof raw!=='object'||typeof raw.name!=='string'||!raw.name.trim()||!validDate(raw.due)||!raw.due){rejected++;continue}
+  if(!validDate(raw.joined)||!validDate(raw.paid)){rejected++;continue}
+  let id=typeof raw.id==='string'&&raw.id.trim()?raw.id.trim():uid();
+  if(seen.has(id))id=uid();seen.add(id);
+  const history=Array.isArray(raw.history)?raw.history.filter(h=>h&&validDate(h.paid)&&validDate(h.due)&&h.due).map(h=>({paid:h.paid||'',due:h.due})): [];
+  ok.push({id,name:raw.name.trim().slice(0,80),phone:String(raw.phone||'').slice(0,30),joined:raw.joined||'',paid:raw.paid||'',due:raw.due,notes:String(raw.notes||'').slice(0,250),history});
+ }
+ return {ok,rejected};
+}
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const data=JSON.parse(await f.text()),{ok,rejected}=validateImport(data);
+  if(!ok.length)throw Error('Sin socios válidos');
+  const extra=rejected?` Se descartarán ${rejected} registros inválidos.`:'';
+  if(await ask('Importar copia',`Se importarán ${ok.length} socios y se reemplazará la lista actual.${extra} Antes se guarda una copia de la lista actual.`,'Importar')){await putSnap('p-'+Date.now());members=ok;save();toast(`Copia importada: ${ok.length} socios`)}
+ }catch(err){toast('El archivo no es válido o no contiene socios recuperables')}
+ e.target.value=''};
+
+
+/* ---------- Ajustes y bloqueo con PIN ---------- */
+const pinOn=()=>!!(cfg.pin&&cfg.pin.h);
+let lockMode='pin',hiddenAt=0,pinMode='new';
+async function hashPin(val,salt,alg){
+ alg=alg||(window.crypto&&crypto.subtle?'a':'b');const s=salt+':'+val;
+ if(alg==='a'){if(!(window.crypto&&crypto.subtle))return '';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return 'a'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+ let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+ h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+ return 'b'+(4294967296*(2097151&h2)+(h1>>>0)).toString(16);
+}
+const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
+const newSalt=()=>[...rnd(8)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=[...rnd(12)].map(x=>A[x%32]).join('');return r.slice(0,4)+'-'+r.slice(4,8)+'-'+r.slice(8)};
+const normCode=v=>String(v).toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function check(entry,val){return !!(entry&&entry.h&&await hashPin(val,entry.s,entry.h[0])===entry.h)}
+async function storePin(pin){const s=newSalt(),rs=newSalt(),code=newCode();
+ cfg.pin={s,h:await hashPin(pin,s),len:pin.length};cfg.rec={s:rs,h:await hashPin(normCode(code),rs)};cfg.fails=0;cfg.until=0;saveCfg();return code}
+
+function showLock(){document.documentElement.classList.add('locked');$('lock').hidden=false;setLockUI();setTimeout(()=>$('lockIn').focus(),60)}
+function unlock(){document.documentElement.classList.remove('locked');$('lock').hidden=true;$('lockIn').value='';$('lockErr').textContent='';hiddenAt=0}
+function lock(){if(!pinOn())return;document.querySelectorAll('dialog[open]').forEach(d=>d.close());lockMode='pin';showLock()}
+function setLockUI(){const rec=lockMode==='rec',i=$('lockIn');
+ $('lockMsg').textContent=rec?'Ingresá tu código de recuperación':'Ingresá tu PIN';
+ i.value='';i.type=rec?'text':'password';i.setAttribute('inputmode',rec?'text':'numeric');i.maxLength=rec?14:6;i.setAttribute('aria-label',rec?'Código de recuperación':'PIN');
+ $('lockForgot').textContent=rec?'Volver al PIN':'Olvidé mi PIN';$('lockErr').textContent=''}
+async function tryUnlock(){
+ const i=$('lockIn'),v=i.value.trim();if(!v)return;
+ const wait=Math.ceil(((cfg.until||0)-Date.now())/1000);
+ if(wait>0){$('lockErr').textContent=`Demasiados intentos. Esperá ${wait} s.`;i.value='';return}
+ const rec=lockMode==='rec',ok=rec?await check(cfg.rec,normCode(v)):await check(cfg.pin,v);
+ if(ok){cfg.fails=0;cfg.until=0;if(rec){cfg.pin=null;cfg.rec=null}saveCfg();unlock();if(rec)toast('PIN quitado. Podés crear uno nuevo en Ajustes');return}
+ cfg.fails=(cfg.fails||0)+1;if(cfg.fails%5===0)cfg.until=Date.now()+Math.min(900,30*2**(cfg.fails/5-1))*1000;saveCfg();
+ $('lockErr').textContent=(cfg.until||0)>Date.now()?'Demasiados intentos. Esperá un momento.':rec?'Código incorrecto':'PIN incorrecto';i.value='';
+}
+$('lockForm').onsubmit=e=>{e.preventDefault();tryUnlock()};
+$('lockIn').oninput=()=>{if(lockMode==='pin'&&cfg.pin&&$('lockIn').value.length===cfg.pin.len)tryUnlock()};
+$('lockForgot').onclick=()=>{lockMode=lockMode==='pin'?'rec':'pin';setLockUI();$('lockIn').focus()};
+$('lockLogo').src=$('logo').src;
+document.addEventListener('visibilitychange',()=>{if(!pinOn())return;
+ if(document.hidden)hiddenAt=Date.now();
+ else{if(hiddenAt&&Date.now()-hiddenAt>(+cfg.lockAfter||60)*1000)lock();hiddenAt=0}});
+addEventListener('pageshow',e=>{if(e.persisted&&pinOn())lock()});
+
+function renderPinSection(){
+ const on=pinOn();
+ $('pinNote').textContent=on?'El PIN está activado. Se pide al abrir la app y al volver a ella después del tiempo que elijas.':'Pedí un PIN de 4 a 6 números para abrir la app. Sirve para que nadie curiosee los datos de tus socios.';
+ $('lockAfterF').hidden=!on;
+ $('pinBtns').innerHTML=on?'<button type="button" class="secondary" data-p="lock">Bloquear ahora</button><button type="button" class="secondary" data-p="change">Cambiar PIN</button><button type="button" class="secondary" data-p="remove">Quitar PIN</button>':'<button type="button" class="primary" data-p="new">Activar PIN</button>';
+}
+function openSettings(){$('soonDays').value=soonDays();$('lockAfter').value=String(cfg.lockAfter||60);$('waMode').value=cfg.waMode==='choose'?'choose':'business';renderPinSection();$('setDialog').showModal()}
+$('setBtn').onclick=openSettings;$('setClose').onclick=$('setDone').onclick=()=>$('setDialog').close();
+$('soonDays').onchange=e=>{let n=parseInt(e.target.value,10);if(!(n>=1))n=5;n=Math.min(30,n);e.target.value=n;cfg.soonDays=n;saveCfg();render()};
+$('lockAfter').onchange=e=>{cfg.lockAfter=+e.target.value||60;saveCfg()};
+$('waMode').onchange=e=>{cfg.waMode=e.target.value==='choose'?'choose':'business';saveCfg();toast(cfg.waMode==='business'?'Los mensajes abrirán WhatsApp Business':'Te preguntaremos qué WhatsApp usar')};
+function openPin(mode){pinMode=mode;$('pinForm').reset();$('pErr').textContent='';
+ $('pinTitle').textContent=mode==='new'?'Activar PIN':mode==='change'?'Cambiar PIN':'Quitar PIN';
+ $('pCurF').hidden=mode==='new';$('pNewF').hidden=mode==='remove';$('pinOk').textContent=mode==='remove'?'Quitar PIN':'Guardar';
+ $('pinDialog').showModal()}
+$('pinBtns').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='lock')lock();else openPin(b.dataset.p)};
+$('pinClose').onclick=$('pinCancel').onclick=()=>$('pinDialog').close();
+$('pinForm').onsubmit=async e=>{e.preventDefault();const err=t=>{$('pErr').textContent=t};err('');
+ if(pinMode!=='new'&&!await check(cfg.pin,$('pCur').value))return err('El PIN actual no es correcto');
+ if(pinMode==='remove'){cfg.pin=null;cfg.rec=null;saveCfg();$('pinDialog').close();renderPinSection();return}
+ const a=$('pNew').value,b=$('pNew2').value;
+ if(!/^\d{4,6}$/.test(a))return err('El PIN debe tener entre 4 y 6 números');
+ if(a!==b)return err('Los dos PIN no coinciden');
+ const code=await storePin(a);$('pinDialog').close();renderPinSection();
+ $('recCode').textContent=code;$('recCopy').textContent='Copiar';$('recDialog').showModal()};
+$('recDialog').oncancel=e=>e.preventDefault();
+$('recOk').onclick=()=>{$('recDialog').close();$('recCode').textContent=''};
+$('recCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('recCode').textContent);$('recCopy').textContent='¡Copiado!'}catch(e){$('recCopy').textContent='Seleccionalo y copialo'}};
+
+/* ---------- Inicio ---------- */
+render();setupPWA();if(pinOn())showLock();
+(async()=>{
+ try{navigator.storage?.persist?.()}catch(e){}
+ const s=await snaps();recov=s.find(x=>x.members.length)||null;
+ if(members.length)await putSnap('d-'+today());else dot(false);
+ renderBanner();
+ if(cfg.auto&&members.length&&cfg.lastDay!==today())setTimeout(()=>exportFile(true),1500);
+})();
 </script>
-</body></html>
+</body>
+</html>
